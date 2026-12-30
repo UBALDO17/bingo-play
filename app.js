@@ -29,9 +29,10 @@ Suggested solution: ${e.workaround}`),new Error(n)}static isWebSocketSupported()
       <section class="stage" aria-live="polite">${ht(n,"big",`b${v.round}-${t}`)}
         <div class="tray">${v.called.slice(-6,-1).reverse().map(h=>ht(h)).join("")}</div>
         <p>${t} of 75 called</p></section>
+      ${v.manual?"":`<div class="seg auto"><span>Auto call</span>${[[0,"Off"],[3,"3s"],[5,"5s"],[7,"7s"],[10,"10s"]].map(([h,u])=>`<button data-act="auto" data-v="${h}" aria-pressed="${v.auto===h}">${u}</button>`).join("")}</div>`}
       ${Hn(v)}${i?`<p class="won">${v.patterns.length>1?"All prizes are won":"This round is won"}. Start a new round when ready.</p>`:""}`}
     ${t||v.manual?In(v.called,v.manual?"hit":""):""}
-    ${t?`${v.manual?"":`<div class="seg auto"><span>Auto call</span>${[[0,"Off"],[3,"3s"],[5,"5s"],[7,"7s"],[10,"10s"]].map(([h,u])=>`<button data-act="auto" data-v="${h}" aria-pressed="${v.auto===h}">${u}</button>`).join("")}</div>`}
+    ${t?`
       <div class="row"><button class="btn small white" data-act="invite">Players and code</button><button class="btn small white" data-act="asknew">New round</button></div>`:""}
     <div class="dock">${i?'<button class="btn blue" data-act="newround">New round</button>':""}${v.manual?`<p class="docknote">Tap the number on the board when you draw it</p>${t?'<button class="btn white" data-act="unhit">Erase last</button>':""}`:`<button class="btn red" data-act="next" ${t>=75||r?"disabled":""}>${t?"Next number":"Call the first number"}</button>`}</div>
     ${r?as(r):w.voices?os():w.invite?Ne("invite","Players",`${a}${c}<button class="btn blue" data-act="close">Close</button>`):w.ask?Ne("ask","Please confirm",w.ask==="new"?'<h2>Start a new round?</h2><p>All called numbers are cleared. Players keep their cards.</p><button class="btn red" data-act="newround">Start new round</button><button class="btn white" data-act="close">Keep playing</button>':'<h2>Leave the announcer screen?</h2><p>The game waits. You can continue it from the first page.</p><button class="btn red" data-act="leave">Leave</button><button class="btn white" data-act="close">Stay</button>'):""}
